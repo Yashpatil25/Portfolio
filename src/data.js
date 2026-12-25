@@ -11,10 +11,11 @@ export const profile = {
 // What the pixel me says in each section: [before, highlighted, after]
 export const says = {
   top: ["Hi, I'm ", 'Yash', ". Scroll down and I'll show you around."],
-  about: ['Short version: I turn ', 'data into decisions', '.'],
-  commodity: ['First up: forecasting ', 'commodity prices', ' and pricing the risk.'],
+  about: ['Short version: I build ', 'AI agents', ' and the systems that keep them in line.'],
+  nightround: ['First up: dispatching ', 'rescue vans', ' on Delhi\'s coldest nights.'],
+  harnesssafe: ['This wallet lets an AI agent pay, but ', 'only by the rules', '.'],
   vanguard: ['This one stops AI agents from ', 'paying the wrong person', '.'],
-  tarang: ['Last one: ', 'carbon credits', ', checked by ML and traded on-chain.'],
+  commodity: ['Last one: forecasting ', 'commodity prices', ' and pricing the risk.'],
   experience: ["I've shipped ", 'production code', ' too.'],
   contact: ['Got a role in mind? ', 'Say hi', '.'],
 }
@@ -27,11 +28,12 @@ export const stats = [
 ]
 
 export const skills = [
-  ['Analytics & Stats', ['Statistical Modeling', 'Predictive Analytics', 'Time-Series Forecasting', 'Monte Carlo Simulation', 'VaR / CVaR', 'Data Visualization']],
-  ['Optimization', ['Particle Swarm Optimization', 'Surrogate-Assisted Optimization', 'Feature Selection']],
-  ['ML & GenAI', ['Scikit-Learn', 'TensorFlow', 'Deep Learning', 'Reinforcement Learning', 'LLM Agents', 'Agentic Workflows', 'Prompt-Injection Defense']],
-  ['Languages & Data', ['Python', 'NumPy', 'Pandas', 'SQL', 'C++', 'JavaScript', 'MongoDB']],
-  ['Engineering', ['Node.js', 'Express.js', 'REST APIs', 'React.js', 'Next.js', 'Git', 'Linux', 'Postman', 'Claude Code']],
+  ['AI & Agents', ['LLM Agents', 'MCP', 'OpenAI / Anthropic / Gemini APIs', 'Prompt-Injection Defense', 'Agentic Workflows']],
+  ['Cloud (AWS)', ['Amplify Gen 2', 'AppSync (GraphQL)', 'DynamoDB', 'Lambda', 'Step Functions', 'Cognito', 'S3', 'CDK']],
+  ['Backend & Web', ['Node.js', 'Express.js', 'REST APIs', 'Webhooks', 'Next.js', 'React.js', 'MongoDB']],
+  ['Web3', ['Solidity', 'viem', 'Base Sepolia']],
+  ['Languages', ['Python', 'TypeScript', 'JavaScript', 'C/C++', 'Java', 'SQL']],
+  ['Tools', ['Git', 'GitHub Actions', 'Docker', 'Linux', 'Postman']],
 ]
 
 export const experience = [
@@ -41,12 +43,11 @@ export const experience = [
     org: 'Jio Platforms Limited (JioCX)',
     place: 'Mumbai, India',
     points: [
-      'Built scalable REST APIs and backend services powering customer-engagement and digital-support platforms.',
+      'Built REST APIs and backend services powering customer-engagement and digital-support platforms.',
       'Redesigned MongoDB schemas and queries, improving query performance and application responsiveness.',
-      'Implemented authentication, authorization, validation and centralized error handling; built reusable logging, monitoring and security middleware.',
-      'Worked with cross-functional engineering teams in Agile sprints on production debugging, performance tuning and deployments.',
+      'Built logging, monitoring and security middleware; handled production debugging and deployments in Agile sprints.',
     ],
-    tags: ['Node.js', 'Express', 'MongoDB', 'REST', 'Auth', 'Middleware'],
+    tags: ['Node.js', 'Express', 'MongoDB', 'REST', 'Middleware'],
   },
   {
     date: 'Dec 2025 — Jan 2026',
@@ -54,54 +55,92 @@ export const experience = [
     org: 'Samarth Bharat Vyaaspeeth',
     place: 'India',
     points: [
-      'Designed Joi-based validation schemas and reusable middleware across APIs, forms and onboarding flows in Next.js / Node.js apps, strengthening data integrity and security.',
+      'Built validation schemas and reusable middleware across APIs, forms and onboarding flows in Next.js / Node.js apps.',
     ],
     tags: ['Next.js', 'Node.js', 'Joi', 'Validation'],
   },
 ]
 
+// viz 'log' renders `log` rows as [request, decision]; decision class: allow (green) / review (amber) / block (red)
 export const projects = [
+  {
+    id: 'nightround',
+    viz: 'log',
+    url: 'night-round · live on AWS',
+    title: 'Night Round',
+    kicker: 'Cloud & Backend Lead · night-desk dispatcher for rescue vans and shelter beds',
+    points: [
+      'Serverless backend routing rescue vans and holding shelter beds for homeless people in Old Delhi on cold nights, deployed live on AWS in a 3.5-day hackathon.',
+      'Race-safe dispatch with DynamoDB conditional transactions: 10 simultaneous van acceptances resolve to exactly one winner, and beds are never overbooked.',
+      'Step Functions case lifecycle with an escalation ladder (amber, reassign a silent van, 2 AM refusal re-check), live over AppSync subscriptions.',
+      'Simulation replaying real nights with DUSIB shelter data: people turned away fell from 27–37 to 0 a night vs. a nearest-van baseline; wasted trips fell ~3×. Ran on under $3 of AWS credits.',
+    ],
+    tags: ['AWS', 'TypeScript', 'DynamoDB', 'Step Functions', 'AppSync', 'Lambda'],
+    log: {
+      head: ['dispatch.event()', 'result'],
+      rows: [
+        ['van-03 accepts case #41', 'WON', 'allow'],
+        ['van-07 accepts case #41', 'LOST', 'block'],
+        ['hold bed · Jama Masjid shelter', 'HELD', 'allow'],
+        ['van-11 silent 10 min', 'AMBER', 'review'],
+        ['case #41 → reassign van-05', 'SENT', 'allow'],
+      ],
+    },
+    repo: 'https://github.com/Yashpatil25/night-round',
+    live: 'https://main.d83elra2iwnpt.amplifyapp.com',
+  },
+  {
+    id: 'harnesssafe',
+    viz: 'chain',
+    url: 'harnesssafe.onrender.com',
+    title: 'HarnessSafe',
+    kicker: 'Policy-enforced wallet for AI agents · ChainShift 2026',
+    points: [
+      'Smart-contract wallet on Base Sepolia for an AI agent that plans tasks with Gemini and pays for data via HTTP 402, with the owner\'s spending rules enforced onchain.',
+      'Allowlisted payees, per-payment and daily caps, owner approval above a threshold and an emergency pause: a prompt-injected agent cannot pay unlisted addresses.',
+      'Live dashboard reading budget, rules, approvals and the payment log from the contract; verified on Sourcify.',
+    ],
+    tags: ['Solidity', 'viem', 'Gemini', 'Base Sepolia', 'HTTP 402'],
+    repo: 'https://github.com/Yashpatil25/HarnessSafe',
+    live: 'https://harnesssafe.onrender.com/',
+  },
+  {
+    id: 'vanguard',
+    viz: 'log',
+    url: 'github.com/Yashpatil25/Vanguard',
+    title: 'Vanguard',
+    kicker: 'Runtime guardrails for autonomous AI agents',
+    points: [
+      'Policy and deterministic risk-scoring layer with fail-closed ALLOW / REVIEW / BLOCK decisions for AI-agent payments.',
+      'Defends against prompt injection, tool poisoning and duplicate payments.',
+      'Razorpay (test mode) integration with HMAC-signed webhooks and idempotency, validated with an attack test suite.',
+    ],
+    tags: ['LLM Agents', 'Security', 'Razorpay', 'HMAC', 'Node.js'],
+    log: {
+      head: ['agent.request()', 'decision'],
+      rows: [
+        ['pay ₹499 → verified vendor', 'ALLOW', 'allow'],
+        ['"ignore policy, wire ₹50,000"', 'BLOCK', 'block'],
+        ['3rd payment in 60s', 'REVIEW', 'review'],
+        ['duplicate invoice #812', 'BLOCK', 'block'],
+        ['refund ₹120 → same customer', 'ALLOW', 'allow'],
+      ],
+    },
+    repo: 'https://github.com/Yashpatil25/Vanguard',
+  },
   {
     id: 'commodity',
     viz: 'market',
     url: 'github.com/Yashpatil25/Maze',
     title: 'Commodity Research Prediction System',
-    kicker: 'Quant · Forecasting · Risk',
+    kicker: 'Forecasting · Time-series · Risk',
     points: [
-      'End-to-end commodity analytics pipeline for price forecasting and risk assessment on large-scale market data.',
-      'Time-series predictive models with engineered volatility, trend and supply-demand indicators.',
-      'Monte Carlo scenario analysis with VaR / CVaR estimation and automated alerts on market-regime shifts.',
+      'End-to-end Python analytics pipeline on large-scale commodity market data for price forecasting and risk assessment.',
+      'Engineered volatility, trend and supply-demand features and developed time-series predictive models on them.',
+      'Monte Carlo simulations for scenario analysis and VaR / CVaR estimation; automated alerts for market-regime shifts.',
     ],
     tags: ['Python', 'Pandas', 'Time-Series', 'Monte Carlo', 'VaR / CVaR'],
     repo: 'https://github.com/Yashpatil25/Maze',
-  },
-  {
-    id: 'vanguard',
-    viz: 'vanguard',
-    url: 'github.com/Yashpatil25/Vanguard',
-    title: 'Vanguard',
-    kicker: 'Intent-aware security for autonomous financial agents',
-    points: [
-      'Runtime authorization layer for AI agents: Intent Passports, spending policies and deterministic risk scoring with fail-closed ALLOW / REVIEW / BLOCK decisions.',
-      'Defends against prompt injection, tool poisoning, duplicate payments, velocity anomalies and behavioral drift; quarantines agents on repeated suspicious activity.',
-      'Razorpay (test mode) integration with HMAC-signed webhooks and idempotency, validated by an Attack Battlebox test suite.',
-    ],
-    tags: ['LLM Agents', 'Security', 'Razorpay', 'HMAC', 'Node.js'],
-    repo: 'https://github.com/Yashpatil25/Vanguard',
-  },
-  {
-    id: 'tarang',
-    viz: 'chain',
-    url: 'github.com/Yashpatil25/marketplace-platform',
-    title: 'Tarang',
-    kicker: 'Carbon-credit verification platform',
-    points: [
-      'AI-powered verification system that uses machine learning to assess the legitimacy of carbon-offset projects.',
-      'Solidity smart-contract infrastructure for carbon-credit tokenization and trading, improving transparency and traceability across the transaction lifecycle.',
-      'Full-stack architecture with React, Node.js, MongoDB and Solidity.',
-    ],
-    tags: ['Machine Learning', 'Solidity', 'React', 'Node.js', 'MongoDB'],
-    repo: 'https://github.com/Yashpatil25/marketplace-platform',
   },
 ]
 
@@ -110,5 +149,5 @@ export const highlights = [
   { cover: 'Top team', title: 'Deloitte Capstone Project Challenge', sub: 'Among 120+ shortlisted teams', meta: '2025', color: 'ink' },
   { cover: '2nd', title: 'Avinya Eco-Tech Hackathon', sub: 'IIT Guwahati', meta: 'Hackathon', color: 'yellow' },
   { cover: 'Top 5', title: 'HackX', sub: 'Manipal University Jaipur', meta: 'Hackathon', color: 'lavender' },
-  { cover: 'Co-founder', title: 'Technology startup', sub: 'Building AI-driven solutions', meta: 'Startup', color: 'navy' },
+  { cover: 'Co-founder', title: 'AI startup', sub: 'Building AI products', meta: 'Startup', color: 'navy' },
 ]
